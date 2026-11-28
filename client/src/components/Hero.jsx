@@ -1,3 +1,4 @@
+import { waLink } from '../config.js';
 export default function Hero() {
   const scrollToMenu = () => {
     document.getElementById('menu')?.scrollIntoView({ behavior: 'smooth' });
@@ -45,11 +46,11 @@ export default function Hero() {
             >
               Ver Menú 🍗
             </button>
-            <a href="tel:+521XXXXXXXXXX"
+            <a href={waLink('Hola, quiero hacer un pedido 🍗')} target="_blank" rel="noopener noreferrer"
               className="border-2 border-gold-600/50 hover:border-gold-400 text-gold-400
                          hover:text-gold-300 font-semibold px-8 py-3.5 rounded-full
                          text-lg transition-colors">
-              Llamar ahora
+              Pedir por WhatsApp
             </a>
           </div>
 

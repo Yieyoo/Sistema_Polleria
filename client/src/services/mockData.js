@@ -1,3 +1,4 @@
+import { waLink } from '../config.js';
 // ─────────────────────────────────────────────
 // CATEGORÍAS — El Pollito Gus
 // ─────────────────────────────────────────────
@@ -325,6 +326,6 @@ export const mockCreateOrder = (data) => {
       created_at:   new Date().toISOString(),
       items:        data.items,
     },
-    whatsapp_link: `https://wa.me/521XXXXXXXXXX?text=${encodeURIComponent(msg)}`,
+    whatsapp_link: waLink(msg),
   };
 };

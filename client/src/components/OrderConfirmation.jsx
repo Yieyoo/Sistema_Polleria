@@ -2,7 +2,7 @@ import { useCart } from '../context/CartContext.jsx';
 
 export default function OrderConfirmation({ orderData, onClose }) {
   const { clearCart } = useCart();
-  const { order } = orderData;
+  const { order, whatsapp_link } = orderData;
 
   const handleClose = () => {
     clearCart();
@@ -20,11 +20,15 @@ export default function OrderConfirmation({ orderData, onClose }) {
               <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
             </svg>
           </div>
-          <h2 className="text-2xl font-extrabold">¡Pedido recibido!</h2>
-          <p className="text-green-100 mt-1">En breve comenzamos a prepararlo</p>
+          <h2 className="text-2xl font-extrabold">¡Pedido listo!</h2>
+          <p className="text-green-100 mt-1">Envíalo por WhatsApp para confirmarlo</p>
         </div>
 
         <div className="px-6 py-5 space-y-4">
+          <a href={whatsapp_link} target="_blank" rel="noopener noreferrer"
+             className="block w-full text-center bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold py-3.5 rounded-xl shadow-lg">
+            Enviar pedido por WhatsApp
+          </a>
           {/* Número de pedido */}
           <div className="bg-gray-50 rounded-xl p-4 text-center border border-gray-100">
             <p className="text-sm text-gray-500 mb-1">Tu número de pedido</p>

@@ -41,10 +41,11 @@ export default function OrderForm({ onSuccess, onCancel }) {
           quantity:   i.quantity,
         })),
       };
-      const { data } = await createOrder(payload);
+      const { data } = createOrder(payload);
+      window.open(data.whatsapp_link, '_blank');
       onSuccess(data);
     } catch (err) {
-      setError(err.response?.data?.error || 'Error al enviar el pedido. Intenta de nuevo.');
+      setError('No se pudo preparar el pedido. Intenta de nuevo.');
     } finally {
       setLoading(false);
     }

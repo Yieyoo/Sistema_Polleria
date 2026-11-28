@@ -5,6 +5,7 @@ import Cart              from '../components/Cart.jsx';
 import OrderForm         from '../components/OrderForm.jsx';
 import OrderConfirmation from '../components/OrderConfirmation.jsx';
 import { useCart }       from '../context/CartContext.jsx';
+import { waLink }        from '../config.js';
 
 export default function Home() {
   const { itemCount, openCart } = useCart();
@@ -53,7 +54,7 @@ export default function Home() {
         <p className="text-white font-semibold text-sm mb-1">💬 ¿Necesitas ayuda con tu pedido?</p>
         <p className="text-gray-400 text-sm mb-4">📲 Escríbenos por WhatsApp</p>
         <a
-          href="https://wa.me/521XXXXXXXXXX"
+          href={waLink()}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d]
@@ -65,12 +66,6 @@ export default function Home() {
           </svg>
           Contactar
         </a>
-
-        <div className="mt-8">
-          <a href="/admin/login" className="text-gray-600 hover:text-gray-400 text-xs underline">
-            Acceso administrador
-          </a>
-        </div>
       </footer>
 
       {/* Cart sidebar */}
